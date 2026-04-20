@@ -1,0 +1,15 @@
+{% extends '_basic.html' %}
+<body class="{% block body_class %}{% endblock %}"></body>
+{% block content %}
+<div class="wrapper">
+    <form method="POST">
+        {% csrf_token %}
+        <h2>Logout</h2>
+        <p style="color:#fff; margin-bottom: 30px;">Are you sure you want to logout?</p>
+        <button type="submit">Yes, Logout</button>
+        <div class="register">
+            <p><a href="{% url 'home' %}">Cancel</a></p>
+        </div>
+    </form>
+</div>
+{% endblock %}

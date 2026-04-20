@@ -1,0 +1,38 @@
+{% extends '_basic.html' %}
+<body class="{% block body_class %}auth-page{% endblock %}">
+</body>
+{% block content %}
+<div class="wrapper">
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <h2>Register</h2>
+        {% if form.errors %}
+            <p class="error-msg">Please fix the errors below</p>
+        {% endif %}
+        <div class="input-field">
+            <input type="text" name="username" required>
+            <label>Username</label>
+        </div>
+        <div class="input-field">
+            <input type="email" name="email">
+            <label>Email</label>
+        </div>
+        <div class="input-field">
+            <input type="text" name="phone_num">
+            <label>Phone number</label>
+        </div>
+        <div class="input-field">
+            <input type="password" name="password" required>
+            <label>Password</label>
+        </div>
+        <div class="input-field">
+            <input type="password" name="password2" required>
+            <label>Confirm password</label>
+        </div>
+        <button type="submit">Register</button>
+        <div class="register">
+            <p>Already have account? <a href="{% url 'login' %}">Login</a></p>
+        </div>
+    </form>
+</div>
+{% endblock %}

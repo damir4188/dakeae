@@ -1,0 +1,78 @@
+{% extends '_basic.html' %}
+
+{% block content %}
+<div class="detail-container">
+
+    <div class="detail-top">
+        {% if movie.poster %}
+            <img src="{{ movie.poster.url }}" alt="{{ movie.title }}" class="detail-poster">
+        {% endif %}
+
+        <div class="detail-info">
+            <h1>{{ movie.title }}</h1>
+            <p><strong>Year:</strong> {{ movie.year|date:"Y" }}</p>
+            <p><strong>Description:</strong> {{ movie.description }}</p>
+
+            <p><strong>Genres:</strong>
+                {% for genre in movie.genres.all %}
+                    <span class="badge">{{ genre.genre }}</span>
+                {% endfor %}
+            </p>
+
+            <p><strong>Countries:</strong>
+                {% for country in movie.country.all %}
+                    <span class="badge">{{ country.country }}</span>
+                {% endfor %}
+            </p>
+
+            <p><strong>Languages:</strong>
+                {% for lang in movie.languages.all %}
+                    <span class="badge">{{ lang.language }}</span>
+                {% endfor %}
+            </p>
+
+            {% if movie.trailer %}
+                <a href="{{ movie.trailer }}" target="_blank" class="btn">▶ Trailer</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Actors -->
+    <div class="actors-section">
+        <h2>Actors</h2>
+        <div class="actors-grid">
+            {% for actor in movie.actors.all %}
+            <div class="actor-card">
+                {% if actor.image %}
+                    <img src="{{ actor.image.url }}" alt="{{ actor.name }}">
+                {% endif %}
+                <p>{{ actor.name }} {{ actor.surname }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Comments -->
+    <div class="comments-section">
+        <h2>Comments</h2>
+        {% for comment in movie.comments.all %}
+        <div class="comment">
+            <strong>{{ comment.author.username }}</strong>
+            <span>{{ comment.created_at|date:"d M Y" }}</span>
+            <p>{{ comment.text }}</p>
+        </div>
+        {% endfor %}
+
+        {% if user.is_authenticated %}
+        <form method="POST" action="{% url 'add_comment' movie.id %}">
+            {% csrf_token %}
+            <textarea name="text" placeholder="Write a comment..."></textarea>
+            <button type="submit" class="btn">Send</button>
+        </form>
+        {% else %}
+            <p><a href="{% url 'login' %}">Login</a> to comment</p>
+        {% endif %}
+    </div>
+
+</div>
+{% endblock %}
