@@ -11,23 +11,18 @@
             <p class="error-msg">{{ error }}</p>
         {% endif %}
         <div class="input-field">
-            <input type="text" name="username" required>
-            <label>Enter your username</label>
+            <input type="text" name="username">
+            <label>Atindi jaz</label>
         </div>
         <div class="input-field">
-            <input type="password" name="password" required>
-            <label>Enter your password</label>
+            <input type="password" name="password">
+            <label>Parol jaz</label>
         </div>
         <div class="forget">
-            <label for="remember">
-                <input type="checkbox" id="remember">
-                <p>Remember me</p>
-            </label>
-            <a href="#">Forgot password?</a>
+
         </div>
-        <button type="submit">Log In</button>
+        <button type="submit">Kiriw</button>
         <div class="register">
-            <p>Don't have an account? <a href="{% url 'register' %}">Register</a></p>
         </div>
     </form>
 </div>

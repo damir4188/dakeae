@@ -5,33 +5,32 @@
 <div class="wrapper">
     <form method="POST" enctype="multipart/form-data">
         {% csrf_token %}
-        <h2>Register</h2>
+        <h2>Registration</h2>
         {% if form.errors %}
-            <p class="error-msg">Please fix the errors below</p>
+            <p class="error-msg">iltmas hame qatardi toltrin</p>
         {% endif %}
         <div class="input-field">
-            <input type="text" name="username" required>
-            <label>Username</label>
+            <input type="text" name="username" >
+            <label>Tindi jaz</label>
         </div>
         <div class="input-field">
-            <input type="email" name="email">
-            <label>Email</label>
+            <input type="email" name="email" >
+            <label>Email Adresi</label>
         </div>
         <div class="input-field">
-            <input type="text" name="phone_num">
-            <label>Phone number</label>
+            <input type="text" name="phone_num" >
+            <label>Telefon nomeri</label>
         </div>
         <div class="input-field">
-            <input type="password" name="password" required>
-            <label>Password</label>
+            <input type="password" name="password" >
+            <label>Parol1</label>
         </div>
         <div class="input-field">
-            <input type="password" name="password2" required>
-            <label>Confirm password</label>
+            <input type="password" name="password2" >
+            <label>Parol2</label>
         </div>
         <button type="submit">Register</button>
         <div class="register">
-            <p>Already have account? <a href="{% url 'login' %}">Login</a></p>
         </div>
     </form>
 </div>

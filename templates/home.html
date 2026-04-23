@@ -1,7 +1,7 @@
 {% extends '_basic.html' %}
 
 {% block content %}
-<h1 class="page-title">Movies</h1>
+<h1 class="page-title">Kinolar</h1>
 
 <div class="movies-grid">
     {% for movie in movies %}
@@ -9,7 +9,7 @@
         {% if movie.poster %}
             <img src="{{ movie.poster.url }}" alt="{{ movie.title }}">
         {% else %}
-            <div class="no-poster">🎬</div>
+            <div class="no-poster">🎞</div>
         {% endif %}
         <div class="movie-info">
             <h3>{{ movie.title }}</h3>
