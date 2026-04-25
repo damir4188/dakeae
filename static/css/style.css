@@ -316,3 +316,117 @@ body.auth-page .container {
     color: #fff;
     font-size: 14px;
 }
+
+
+
+.pagination {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin: 30px 0;
+}
+
+.pagination a {
+    padding: 8px 14px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    text-decoration: none;
+    color: #333;
+}
+
+.pagination a.active {
+    background-color: #e50914;  /* Netflix qizil rangi */
+    color: white;
+    border-color: #e50914;
+}
+
+.pagination a:hover {
+    background-color: #f0f0f0;
+}
+
+
+/* Tiykarǵı oratlıq */
+.desktop-search-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 0;
+    background: #0a0a0a; /* Toq qara fon */
+}
+
+/* Izlew blokı */
+.search-box {
+    display: flex;
+    background: #1a1a1a;
+    height: 60px;
+    width: 700px; /* Kompyuter ushın keńlew qılıp qoydıq */
+    border-radius: 8px;
+    padding: 5px;
+    border: 1px solid #333;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Fokus bolǵanda (ústine basqanda) formanıń ózgeriwi */
+.search-box:focus-within {
+    border-color: #ffcc00; /* Altın reńli jiyek */
+    width: 800px; /* Biraz keńeyedi */
+    box-shadow: 0px 0px 25px rgba(255, 204, 0, 0.2);
+}
+
+/* Tekst jazatuǵın jer */
+.search-txt {
+    flex: 1;
+    background: none;
+    border: none;
+    outline: none;
+    color: #fff;
+    font-size: 18px;
+    padding: 0 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Izlew knopkası */
+.search-btn {
+    background: #ffcc00; /* Sarı-altın reń */
+    color: #000;
+    border: none;
+    border-radius: 6px;
+    padding: 0 35px;
+    cursor: pointer;
+    font-weight: 800;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+/* Knopka ústine barǵanda */
+.search-btn:hover {
+    background: #fff;
+    transform: scale(0.98);
+}
+
+.btn-text {
+    font-size: 14px;
+}
+
+/* Kompyuterden basqa kishi ekranlarda jasırıp qoyıw (optional) */
+@media (max-width: 1024px) {
+    .search-box {
+        width: 90%; /* Planshetlerde kishireyedi */
+    }
+}
+
+
+.comments-section {
+    max-height: 500px; /* Ózińizge qolay bálentlikti qoyıń */
+    overflow-y: auto;  /* Komment kóp bolsa skroll shıǵadı */
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.05); /* Azmaz fon beriw */
+    border-radius: 8px;
+}
+
+.comment {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 10px 0;
+    margin-bottom: 10px;
+}
+

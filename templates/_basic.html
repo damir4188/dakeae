@@ -12,6 +12,11 @@
 
 <nav class="navbar">
     <div class="nav-logo">🎬 Danik-Kino</div>
+    <form method="get">
+                <input type="text" name="q" placeholder="Bir zat jaz....">
+                <button type="submit">🔍</button>
+            </form>
+
     <div class="nav-links">
         <a href="{% url 'home' %}">Home</a>
         {% if user.is_authenticated %}
@@ -21,6 +26,7 @@
             <a href="{% url 'login' %}">Login</a>
             <a href="{% url 'register' %}">Register</a>
         {% endif %}
+
     </div>
 </nav>
 

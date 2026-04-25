@@ -56,7 +56,7 @@ class Movie(models.Model):
     poster = models.ImageField(upload_to='posters/', blank=True, null=True)
     actors = models.ManyToManyField(Actor)
     country = models.ManyToManyField(Country)
-    comments = models.ManyToManyField(Comment,null=True, blank=True)
+    comments = models.ManyToManyField(Comment, blank=True)
     languages = models.ManyToManyField(Language)
     genres = models.ManyToManyField(Genres)
     description = models.TextField()

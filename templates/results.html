@@ -1,0 +1,15 @@
+{% extends '_basic.html'  %}
+
+
+{% block title   %}Izlew juwaplari{% endblock %}
+
+
+
+{% block content %}
+{% for i in  clothes   %}
+    {{i,title}}
+    <h1>{{i.trailer}}</h1>
+{% endfor  %}
+
+
+{% endblock %}
